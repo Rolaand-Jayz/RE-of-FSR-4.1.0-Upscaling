@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+abstract: "Static reverse-engineering notes on the ML-based FSR 4.1.0 temporal upscaler: extracted weight blobs, shader and pass catalogs, provider dispatch analysis and verification tooling. Claims are bounded to static evidence; no runtime capture exists. The work is AI-assisted."
 message: "If you reference this research record, please cite it as below."
 title: "FSR 4.1.0: static reverse-engineering notes (research record)"
 type: software
@@ -6,7 +7,6 @@ authors:
   - alias: Rolaand-Jayz
 repository-code: "https://github.com/Rolaand-Jayz/RE-of-FSR-4.1.0-Upscaling"
 license: MIT
-date-released: "2026-11-19"
 keywords:
   - reverse engineering
   - static binary analysis

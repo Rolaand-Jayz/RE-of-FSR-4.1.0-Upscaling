@@ -20,6 +20,18 @@ This release is a **static reverse-engineering evidence bundle** for AMD's Fidel
 - Frame generation analysis (out of scope; upscaler only)
 - Complete per-instruction decode of every arithmetic operation
 
+## History
+
+Dates are commit dates from `git log`.
+
+- 2026-06-05: initial release with the weight-blob extraction, main-DLL dispatch analysis, shader-internals analysis and the runtime-capture write-up; adversarial review #2 followed the same day.
+- 2026-06-20 to 2026-06-25: activation function resolved (ReLU), DXIL IR and atomic-buffer evidence extraction, static layer topology map.
+- 2026-06-28 to 2026-07-01: documentation contradictions and overclaims removed; tensor-offset verification; the circular rebuild proof was removed; release infrastructure (CI, claim registry, verification report) added.
+- 2026-09-10: public research significance and claim ceiling front-loaded in the README; reference links corrected.
+- 2026-11-19 to 2026-11-23: contributing guide, code of conduct, issue and PR templates; capture setup script no longer assumes a fixed home path.
+
+A GitHub release `v1.0` exists only as a draft; no published release has been made.
+
 ## Claim Ceiling
 
 This release proves **static extraction and static structural analysis only.**

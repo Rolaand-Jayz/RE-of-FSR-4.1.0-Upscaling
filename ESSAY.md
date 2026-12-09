@@ -2,7 +2,7 @@
 
 > *"Knowledge is power. Freedom of knowledge is empowerment. Hoarding of knowledge is tyranny."*
 >
-> — Rolaand Jayz
+> — Rolaand-Jayz
 
 This page is separate from the technical repository because the research
 should be evaluated on its evidence, not on the motivations behind it.

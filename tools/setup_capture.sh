@@ -74,7 +74,7 @@ launch_ff7r_renderdoc() {
     echo "  Capture key: F12 or PrintScreen"
     echo "  Output: $CAPTURE_DIR/"
     echo ""
-    echo "  IMPORTANT: Run these commands as rolaandjayz!"
+    echo "  IMPORTANT: Run these commands as the user that owns the Steam session!"
     echo "  (The Steam session and Proton need the main user)"
     echo ""
     echo "  Steam launch options for FF7R:"

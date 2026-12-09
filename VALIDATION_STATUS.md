@@ -86,7 +86,6 @@ Runtime validation has not been performed and is the primary open gap.
 
 ### ✅ Weight Extraction (STATIC-REPRODUCIBLE, confidence 0.98)
 - All 6 blobs extracted from DLL via pefile RVA resolution
-- Weight blobs byte-identical between workdrive copy and desktop repo
 
 ### ⚠️ Data DLL Section Comparison (STATIC-REPRODUCIBLE, confidence 0.6)
 - `fsr_data.dll` reconstructed from C source + extracted weight blobs
