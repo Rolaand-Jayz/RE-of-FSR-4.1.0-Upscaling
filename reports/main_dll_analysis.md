@@ -7,7 +7,7 @@ We traced the static dispatch pipeline of `amd_fidelityfx_upscaler_dx12.dll` (15
 - **27-pass model loop** plus conditional dispatches whose runtime order differs from descriptor-slot order
 - **Thread groups**: All passes use (32, 1, 1) — wavefront-width dispatch
 - **Resource binding map**: 9 register spaces identified with semantic meaning
-- **CBV layout**: 5-6 registers per pass (80-96 bytes), even/odd pass pair pattern
+- **CBV layout**: 5-6 registers per pass (80-96 bytes), no even/odd split; see Constant Buffer Layout
 - **FUN_180025990** decoded via raw x86-64 disassembly (not decompilable by Ghidra)
 
 ## Pipeline Architecture
@@ -112,34 +112,36 @@ SRV layout varies by pass (5-8 SRVs):
 | 3 | History/temporal | All passes |
 | 4 | Exposure/luma mip | All passes |
 | 6 | Feature extra | Passes 8,9,18,19,28,29 |
-| 17 | Intermediate | Passes with 7+ SRVs |
+| 17 | Intermediate | Slots 2, 3, 26, 27, 28, 29 |
 
 ## Constant Buffer Layout
 
-Each cbuffer register is 4 × float32 = 16 bytes:
+Each cbuffer register is 4 × float32 = 16 bytes. Every pass accesses registers 0, 1, 2, 4 and 5; some passes also access register 3.
 
-| Reg | Even passes (pre) | Odd passes (post) |
-|-----|-------------------|---------------------|
-| 0 | ✓ dispatch dims | ✓ dispatch dims |
-| 1 | ✓ jitter/offset | ✓ jitter/offset |
-| 2 | ✓ scale/transform | ✓ scale/transform |
-| 3 | — | ✓ extra params |
-| 4 | ✓ config | ✓ config |
-| 5 | ✓ config | ✓ config |
+| Reg | Static role (STATIC-INFERRED) | Accessed by |
+|-----|-------------------------------|-------------|
+| 0 | dispatch dimensions / inverse resolution | all 30 slots |
+| 1 | jitter / subpixel offset | all 30 slots |
+| 2 | scaling / transform params | all 30 slots |
+| 3 | extra params | 15 slots: 1, 2, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 23, 26, 28 |
+| 4 | additional config | all 30 slots |
+| 5 | additional config | all 30 slots |
 
-- Even passes: 5 regs × 16B = **80 bytes**
-- Odd passes: 6 regs × 16B = **96 bytes**
+- Slots that access 5 registers: 5 x 16B = **80 bytes**
+- Slots that access 6 registers: 6 x 16B = **96 bytes**
+
+The split is not by slot parity. It is read from the per-slot `cbv_registers` lists in `spec/pipeline_spec.json`. An earlier version of this section described even slots as 80-byte "pre" passes and odd slots as 96-byte "post" passes; the committed per-slot data does not support that, and the pre/post labels are unconfirmed because the descriptor-slot to DXIL-entrypoint bridge is unresolved (see `docs/pass-index-to-entrypoint-map.md`).
 
 ## Pass Pair Structure
 
 The 27 main-loop host descriptor slots form 13 even/odd descriptor pairs plus 1 standalone final slot:
-- Passes 0,1 = pair 0 (pre/post)
-- Passes 2,3 = pair 1 (pre/post)
+- Slots 0,1 = pair 0
+- Slots 2,3 = pair 1
 - ...
-- Passes 24,25 = pair 12 (pre/post)
+- Slots 24,25 = pair 12
 - Pass 26 = standalone final slot
 
-Odd passes (post) access CBV register 3, which even passes (pre) skip.
+The pair grouping is by consecutive slot index only; pre/post roles are not established by committed evidence.
 
 ## Pass Symmetry
 
