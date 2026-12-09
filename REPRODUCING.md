@@ -1,6 +1,6 @@
 # Reproducing the Verification Results
 
-This guide reproduces the static verification suite results committed in `verification-report.json` (87 PASS, 0 FAIL, 1 SKIP on the reference environment). All checks are static: they operate on committed artifacts and, optionally, on a locally supplied DLL.
+This guide reproduces the static verification suite. The committed `verification-report.json` (87 PASS, 0 FAIL, 1 SKIP) was produced in a reference environment that had a local copy of the provider DLL and the DXIL disassembly. On a clean checkout without those proprietary inputs you should expect 78 PASS, 0 FAIL, 3 SKIP. All checks are static: they operate on committed artifacts and, optionally, on locally supplied inputs.
 
 ## Required Tools
 
@@ -15,7 +15,7 @@ The verification suite has no third-party Python dependencies for its core path.
 
 ## Expected Inputs
 
-The original proprietary DLLs are NOT redistributed. Place a local copy under `build/` or pass the path explicitly:
+The original proprietary DLLs are NOT redistributed. The scripts default to `build/dll_v410.dll` as the local working filename of `amd_fidelityfx_upscaler_dx12.dll`; place your copy there or pass the path explicitly (for example `scripts/verify.py --dll-v410 PATH`):
 
 | File | Known size | SHA-256 | MD5 |
 |---|---|---|---|
@@ -29,6 +29,8 @@ export WEIGHTS_DIR=/path/to/your/extracted/v410_initializers
 ```
 
 ## Commands
+
+The three commands below are also what `make verify-public` runs.
 
 1. Run the static verification suite:
    ```
@@ -45,7 +47,7 @@ export WEIGHTS_DIR=/path/to/your/extracted/v410_initializers
 
 ## Expected Outputs
 
-- `scripts/verify.py` produces `verification-report.json`: 87 PASS, 0 FAIL, 1 SKIP. The SKIP is `Optional HLSL source directory not supplied`.
+- `scripts/verify.py` writes `verification-report.json` (or the path given by `--report`; `make verify-public` writes `verification-report.ci.json`). Clean checkout: 78 PASS, 0 FAIL, 3 SKIP (`dll_v410.dll shipping binary available`, `DXIL disassembly directory exists`, `Optional HLSL source directory not supplied`). Reference environment with the local DLL and DXIL disassembly: 87 PASS, 0 FAIL, 1 SKIP (the HLSL directory).
 - `scripts/validate_claims.py` exits 0 with `Claim validation passed`.
 - Any test counting N/M requires N == M to be a PASS (self-validation guard in `verify.py`).
 

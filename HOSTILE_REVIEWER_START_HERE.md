@@ -8,7 +8,7 @@ You think this repo overclaims. Fair. Check these artifacts first, in this order
 
 2. **`claims.json`** — machine-readable claim registry. Each claim has a confidence value, supporting files, what additional evidence would upgrade it, and known open counterexamples. If a claim says `confidence: 0.0` and `status: unresolved`, that is a disclosure of ignorance, not an overclaim.
 
-3. **`verification-report.json`** — automated verification output. 88 checks, each with PASS/FAIL/SKIP status and evidence string. Checks are categorized by evidence strength (`summary_by_kind`): hash identity, static inventory, static consistency, plausibility, and runtime observed.
+3. **`verification-report.json`** — automated verification output from the reference environment (88 checks; 81 on a clean checkout), each with PASS/FAIL/SKIP status and evidence string. Checks are categorized by evidence strength (`summary_by_kind`): hash identity, static inventory, static consistency, plausibility, and runtime observed.
 
 4. **`runtime-validation/README.md`** — defines what a native D3D12 capture requires and why runtime validation is future work, not a release failure.
 

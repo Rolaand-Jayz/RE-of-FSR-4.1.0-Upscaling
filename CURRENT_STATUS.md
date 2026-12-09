@@ -12,7 +12,7 @@ Evidence tags:
 
 | Finding | Status | Evidence | Gap |
 |---|---|---|---|
-| Weight blob extraction (6 blobs, 131072 B each) | STATIC-REPRODUCIBLE | `scripts/verify.py` 87 PASS / 0 FAIL; MD5 + SHA-256 match across re-extraction | Source DLL not redistributed; reproduction needs local DLL |
+| Weight blob extraction (6 blobs, 131072 B each) | STATIC-REPRODUCIBLE | `scripts/verify.py` 87 PASS / 0 FAIL in the reference environment (78 / 0 on a clean checkout, with 3 SKIP); MD5 + SHA-256 match across re-extraction | Source DLL not redistributed; reproduction needs local DLL |
 | DXIL entrypoint inventory (27 model passes) | STATIC-REPRODUCIBLE | `spec/dxil-entrypoint-inventory.json`; binary-hash comparison; `reports/dxil-ir-evidence.json` | Covers upscaler only; frame generation excluded |
 | Pipeline dispatch order (27-loop + optional RCAS/SPD/Debug) | STATIC-INFERRED | Ghidra decompilation of `FUN_18000d5b0`; raw x86-64 disasm of `FUN_180025990` | Never observed at runtime; Proton blocked all capture |
 | Tensor offset map (78 tensors) | PLAUSIBILITY-CHECK | `reports/tensor-offset-verification.json` (78/78 plausibility pass); 4.0.2-derived | Plausibility parse, not runtime offset use |
